@@ -1,8 +1,8 @@
 # Using Local API Proxy
 
-Open `LocalApiProxy.App.exe` from the extracted portable release, or run `dotnet run --project src/LocalApiProxy.App` from the repository. Use **Add proxy** to save an upstream URL, then start it and copy its local endpoint. Edit a running proxy to change settings; saving asks before restarting it. The app provides start/stop all, recent request metadata, database backup, and a Local HTTPS tab. Closing the window drains and stops all listeners.
+Open **Local API Proxy** from the Start menu after running `LocalApiProxy.Desktop-win-Setup.exe`, or run `dotnet run --project src/LocalApiProxy.App` from the repository. Use **Add proxy** to save an upstream URL, then start it and copy its local endpoint. Edit a running proxy to change settings; saving asks before restarting it. The app provides start/stop all, recent request metadata, database backup, and a Local HTTPS tab. Closing the window drains and stops all listeners.
 
-The commands below are an alternative command-line workflow, run from the repository root. In a portable release, replace `dotnet run --project src/LocalApiProxy.Cli --` with `LocalApiProxy.Cli.exe`.
+The commands below are an alternative command-line workflow, run from the repository root. In an installed copy, replace `dotnet run --project src/LocalApiProxy.Cli --` with `%LocalAppData%\LocalApiProxy.Desktop\current\LocalApiProxy.Cli.exe`.
 
 ## Profiles and listeners
 

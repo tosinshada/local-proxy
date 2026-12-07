@@ -375,3 +375,8 @@ FodyWeavers.xsd
 *.sln.DotSettings
 
 .artifacts/
+
+# Code-signing certificate: the pfx and secrets.json are the signing identity and must never be committed.
+scripts/signing/*
+!scripts/signing/New-SelfSignedCodeSigningCert.ps1
+!scripts/signing/README.md

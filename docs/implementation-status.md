@@ -11,7 +11,7 @@ Implemented 16 October 2026. Desktop and browser features are delivered, togethe
 | 3 — HTTPS and persistence | App-owned localhost certificates and named Windows keys, explicit trust/remove operations, public certificate export, validity and trust diagnostics, SQLite/EF Core stores, schema migrations, WAL, transactional profile/origin changes, upgrade backups, incompatible-schema and abandoned-lock detection, backup/recovery guidance |
 | 4 — desktop workflow | WPF/MVVM profile list/editor, duplicate warnings, start/stop/restart/all, copy/open local URLs, bounded live metadata, timeout/body/forwarding controls, autostart restoration, explicit certificate actions, settings backup, single-instance activation, drained window close |
 | 5 — browser compatibility | Per-profile explicit origin/method/header policy, local preflight responses, optional credentials, exposed headers, replacement of upstream CORS headers, merged Vary, Origin checks for simple requests and WebSockets, redirect rewriting constrained to upstream origin/mount, UI guidance for cookie/local-network limits |
-| 6 — release implementation and local verification | Self-contained Windows x64 WPF/CLI folder and ZIP with .NET 10.0.13/SQLite, manifest/SHA256, portable no-SDK verification script, packaged-app acceptance, real Edge tests, concurrency/transfer/UI measurements, Windows CI workflow, release checklist. Separate clean-VM certification is outstanding. |
+| 6 — release implementation and local verification | Self-contained Windows x64 WPF/CLI package with .NET 10.0.13/SQLite, packed with Velopack into a per-user Setup.exe and update feed, packaged-app acceptance, real Edge tests, concurrency/transfer/UI measurements, release checklist. Separate clean-VM certification is outstanding. |
 
 The desktop and command-line hosts share the same engine and SQLite store. Database I/O runs on background workers; active forwarding uses an immutable settings snapshot and no database calls. A settings file is owned by one host at a time; launching the desktop twice activates the existing instance.
 
@@ -45,8 +45,8 @@ dotnet ef migrations has-pending-model-changes --project src/LocalApiProxy.Persi
 
 ## Remaining scope and practical limits
 
-- Separate clean-Windows-VM validation and actual interactive trust/refusal/enterprise policy checks remain manual. The ZIP includes a no-SDK verification script and [release checklist](release-verification.md). No VM/Sandbox runner is available here, so local package loading is not reported as clean-VM certification.
-- The Windows CI workflow is checked in and its component commands have run locally; a hosted GitHub Actions run has not been observed.
+- Separate clean-Windows-VM validation and actual interactive trust/refusal/enterprise policy checks remain manual; see the [release checklist](release-verification.md). No VM/Sandbox runner is available here, so local package loading is not reported as clean-VM certification.
+- Releases are packaged with Velopack (`scripts/Publish-Release.ps1`). There is no CI workflow, and the app does not check for updates yet.
 - No requests were sent to the loan API. Its authentication flows and endpoint behavior remain unverified.
 - No Windows trust was installed during implementation. Actual Windows trust prompts, user refusal, enterprise policy, and clients with independent trust stores still need manual validation on a target machine. Automated trust-path tests use a repository abstraction and client-specific test anchor.
 - IPv6-disabled systems, actual disk exhaustion, enterprise-policy folders, and abrupt process termination during a real migration were not induced. Read-only storage and recovery detection/data preservation are covered using controlled database states.

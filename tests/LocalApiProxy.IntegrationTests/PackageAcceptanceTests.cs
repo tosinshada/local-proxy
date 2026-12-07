@@ -99,7 +99,7 @@ public sealed class PackageAcceptanceTests
         public PackageFactAttribute()
         {
             if (Environment.GetEnvironmentVariable("LOCAL_API_PROXY_PACKAGE_DIR") is null)
-                Skip = "Run scripts/Test-Package.ps1 after publishing the portable release.";
+                Skip = "Run scripts/Test-Package.ps1 after scripts/Publish-Release.ps1.";
         }
     }
 }
