@@ -1,0 +1,91 @@
+<Window x:Class="LocalApiProxy.App.ProfileEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding Title}" Style="{StaticResource {x:Type Window}}" Width="650" Height="780" MinWidth="600"
+        MinHeight="550" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <DockPanel Margin="24">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,15">
+            <TextBlock Text="{Binding Title}" FontSize="24" FontWeight="SemiBold" />
+            <TextBlock Text="Give your upstream API a local address." Style="{StaticResource Caption}" Margin="0,5,0,0" />
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+            <TextBlock Text="{Binding Error}" Foreground="#B42318" TextWrapping="Wrap" Margin="0,0,0,10"
+                       AutomationProperties.LiveSetting="Polite" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancel" IsCancel="True" />
+                <Button Content="Save proxy" IsDefault="True" Click="SaveClick" Style="{StaticResource PrimaryButton}"
+                        Margin="0" />
+            </StackPanel>
+        </StackPanel>
+        <ScrollViewer x:Name="EditorScroll" VerticalScrollBarVisibility="Auto" Padding="0,0,12,0">
+            <StackPanel>
+                <TextBlock Text="Name" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                         AutomationProperties.Name="Profile name" />
+                <TextBlock Text="Upstream base URL" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding Upstream, UpdateSourceTrigger=PropertyChanged}"
+                         AutomationProperties.Name="Upstream base URL" />
+                <TextBlock
+                    Text="For example, https://api.example.com/v1. Paths you call locally are appended to this prefix."
+                    Style="{StaticResource Caption}" Margin="0,5,0,0" />
+                <TextBlock Text="{Binding DuplicateWarning}" Foreground="#9A6700" TextWrapping="Wrap" Margin="0,5,0,0" />
+                <CheckBox Content="Use HTTPS for the local endpoint" IsChecked="{Binding UseHttps}" Margin="0,16,0,6" />
+                <WrapPanel>
+                    <CheckBox x:Name="FixedPortToggle" Content="Use a fixed local port" IsChecked="{Binding FixedPort}"
+                              Margin="0,6,16,6" />
+                    <TextBox Text="{Binding Port, UpdateSourceTrigger=PropertyChanged}" Width="100"
+                             IsEnabled="{Binding IsChecked, ElementName=FixedPortToggle}"
+                             AutomationProperties.Name="Fixed port" />
+                </WrapPanel>
+                <CheckBox Content="Start this proxy when the app opens" IsChecked="{Binding AutoStart}" />
+                <Expander Header="Timeouts and forwarding" Margin="0,18,0,0">
+                    <StackPanel Margin="0,6,0,12">
+                        <TextBlock Text="Connection timeout (seconds)" Style="{StaticResource FieldLabel}" />
+                        <TextBox Text="{Binding ConnectTimeout, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="Connection timeout seconds" />
+                        <TextBlock Text="Inactivity timeout (seconds)" Style="{StaticResource FieldLabel}" />
+                        <TextBox Text="{Binding ActivityTimeout, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="Inactivity timeout seconds" />
+                        <TextBlock Text="Maximum request size (MiB)" Style="{StaticResource FieldLabel}" />
+                        <TextBox Text="{Binding MaxBodyMiB, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="Maximum request size MiB" />
+                        <CheckBox Content="Keep upstream redirects on the local endpoint"
+                                  IsChecked="{Binding RewriteRedirects}" Margin="0,14,0,6" />
+                        <TextBlock
+                            Text="Only redirects within this upstream's origin and base path are rewritten. External login URLs stay external."
+                            Style="{StaticResource Caption}" />
+                        <CheckBox Content="Send generated X-Forwarded headers to the upstream"
+                                  IsChecked="{Binding ForwardedHeaders}" Margin="0,14,0,6" />
+                    </StackPanel>
+                </Expander>
+                <Expander Header="Browser access (CORS)" Margin="0,12,0,0">
+                    <StackPanel Margin="0,6,0,12">
+                        <CheckBox Content="Handle browser CORS locally" IsChecked="{Binding CorsEnabled}" />
+                        <TextBlock Text="Allowed origins · one per line" Style="{StaticResource FieldLabel}" />
+                        <TextBox Text="{Binding Origins, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True"
+                                 Height="85" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto"
+                                 AutomationProperties.Name="Allowed browser origins" />
+                        <TextBlock
+                            Text="For example, http://localhost:5173. Wildcards and null origins are not accepted."
+                            Style="{StaticResource Caption}" Margin="0,5,0,0" />
+                        <TextBlock Text="Allowed methods · comma separated" Style="{StaticResource FieldLabel}" />
+                        <TextBox Text="{Binding Methods, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="Allowed methods" />
+                        <TextBlock Text="Allowed request headers · comma separated" Style="{StaticResource FieldLabel}" />
+                        <TextBox Text="{Binding RequestHeaders, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="Allowed request headers" />
+                        <TextBlock Text="Exposed response headers · comma separated"
+                                   Style="{StaticResource FieldLabel}" />
+                        <TextBox Text="{Binding ExposedHeaders, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="Exposed response headers" />
+                        <CheckBox Content="Allow browser credentials (cookies and HTTP authentication)"
+                                  IsChecked="{Binding AllowCredentials}" Margin="0,14,0,6" />
+                        <TextBlock
+                            Text="Cookies are shared across localhost ports. Cookie login and OAuth callbacks may need extra upstream configuration. A browser may also request local-network permission."
+                            Style="{StaticResource Caption}" />
+                    </StackPanel>
+                </Expander>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

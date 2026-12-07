@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <Version>0.1.0</Version>
+    <Product>Local API Proxy</Product>
+    <Description>Localhost endpoints for your APIs</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../LocalApiProxy.Engine/LocalApiProxy.Engine.csproj" />
+    <ProjectReference Include="../LocalApiProxy.Persistence/LocalApiProxy.Persistence.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,42 @@
+name: Windows build and release checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Restore
+        run: dotnet restore LocalApiProxy.slnx -m:1
+      - name: Build
+        run: dotnet build LocalApiProxy.slnx --no-restore -c Release -m:1
+      - name: Require Edge for browser acceptance
+        shell: pwsh
+        run: |
+          $edge = Join-Path ${env:ProgramFiles(x86)} 'Microsoft/Edge/Application/msedge.exe'
+          if (-not (Test-Path -LiteralPath $edge)) { throw 'Microsoft Edge is required for browser acceptance.' }
+      - name: Unit, desktop, browser, and transport tests
+        run: dotnet test LocalApiProxy.slnx --no-build --no-restore -c Release -m:1 --logger trx
+      - name: Publish portable release
+        shell: pwsh
+        run: ./scripts/Publish-Release.ps1 -SkipTests
+      - name: Run packaged desktop application
+        shell: pwsh
+        run: ./scripts/Test-Package.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-verification
+          path: |
+            **/TestResults/*.trx
+            .artifacts/*.png
+            .artifacts/performance.json
+            .artifacts/ui-performance.json
+            .artifacts/package-validation.json
+            .artifacts/releases/*.zip
+            .artifacts/releases/*.sha256

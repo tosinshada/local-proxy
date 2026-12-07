@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LocalApiProxy.App/LocalApiProxy.App.csproj" />
+    <Project Path="src/LocalApiProxy.Core/LocalApiProxy.Core.csproj" />
+    <Project Path="src/LocalApiProxy.Engine/LocalApiProxy.Engine.csproj" />
+    <Project Path="src/LocalApiProxy.Persistence/LocalApiProxy.Persistence.csproj" />
+    <Project Path="src/LocalApiProxy.Cli/LocalApiProxy.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LocalApiProxy.App.Tests/LocalApiProxy.App.Tests.csproj" />
+    <Project Path="tests/LocalApiProxy.Core.Tests/LocalApiProxy.Core.Tests.csproj" />
+    <Project Path="tests/LocalApiProxy.IntegrationTests/LocalApiProxy.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
